@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Employee</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #2f4f88, #4e73df);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 450px;
+            box-shadow: 0px 6px 18px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2f4f88;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 15px auto;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #2f4f88;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background: #2f4f88;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1f3a6d;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #2f4f88;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Edit Employee</h2>
+
+    <form th:action="@{'/admin/update/' + ${user.id}}"
+          method="post"
+          enctype="multipart/form-data"
+          th:object="${user}">
+
+        <img th:if="${user.photoPath != null}"
+             th:src="@{'/uploads/' + ${user.photoPath}}"
+             alt="Profile Photo"/>
+
+        <input type="text" th:field="*{username}" placeholder="Username"/>
+
+        <input type="text" th:field="*{fullName}" placeholder="Full Name"/>
+
+        <input type="email" th:field="*{email}" placeholder="Email"/>
+
+        <input type="text" th:field="*{address}" placeholder="Address"/>
+
+        <input type="number" step="0.01" th:field="*{salary}" placeholder="Salary"/>
+
+        <select th:field="*{employeeType}">
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Contract">Contract</option>
+        </select>
+
+        <select th:field="*{role}">
+            <option value="ROLE_EMPLOYEE">Employee</option>
+            <option value="ROLE_ADMIN">Admin</option>
+        </select>
+
+        <input type="password" th:field="*{password}" placeholder="New Password (optional)"/>
+
+        <input type="file" name="photo"/>
+
+        <button type="submit" class="btn">Update Employee</button>
+
+    </form>
+
+    <a href="/admin/dashboard" class="back-link">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

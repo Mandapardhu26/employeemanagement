@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #2f4f88;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        .btn-green { background: #28a745; }
+        .btn-blue { background: #007bff; }
+        .btn-red { background: #dc3545; }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #2f4f88;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .role {
+            font-size: 13px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Admin Dashboard</h2>
+    <form th:action="@{/logout}" method="post">
+        <button class="btn btn-red">Logout</button>
+    </form>
+</div>
+
+<div class="container">
+
+    <a href="/admin/add-user" class="btn btn-green">+ Add New Employee</a>
+
+    <br><br>
+
+    <div th:each="user : ${users}" class="card">
+
+        <div class="user-info">
+
+            <img th:src="@{'/uploads/' + ${user.photoPath}}" alt="Photo"/>
+
+            <div class="user-details">
+                <strong th:text="${user.username}"></strong>
+                <span class="role" th:text="${user.role}"></span>
+            </div>
+
+        </div>
+
+        <div>
+            <a th:href="@{'/admin/edit/' + ${user.id}}" class="btn btn-blue">Edit</a>
+            <a th:href="@{'/admin/delete/' + ${user.id}}" class="btn btn-red">Delete</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
